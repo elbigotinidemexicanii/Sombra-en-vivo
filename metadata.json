@@ -1,0 +1,6 @@
+{
+  "name": "Sombra en Vivo",
+  "description": "Juego 3D de terror estilo retro PS1: Teru transmite en vivo de madrugada mientras protege a su hija de una sombra en las paredes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

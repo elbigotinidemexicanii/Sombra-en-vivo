@@ -19,14 +19,14 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Quitar requisito de llave debug personalizada
-      run: sed -i '/signingConfig/d' app/build.gradle*
+    - name: Generar llave debug oficial
+      run: keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
     - name: Dar permisos a Gradle
       run: chmod +x gradlew
 
     - name: Compilar APK
-      run: ./gradlew assembleDebug
+      run: ./gradlew assembleDebug -Pandroid.injected.signing.store.file=$PWD/debug.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
 
     - name: Subir APK compilada
       uses: actions/upload-artifact@v4
